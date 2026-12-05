@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Win AI</title>
+    <meta
+      name="description"
+      content="Win AI — pipeline 7 tầng trên model LM Studio cục bộ, không gọi API trả phí."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="brand">Win AI</p>
+        <h1>Bảy tầng. Một model mỗi lần.</h1>
+        <p class="lede">
+          Pipeline cục bộ trên LM Studio: tool bị khóa bằng code, hợp đồng nghiệm thu khóa cứng, kết luận chỉ từ QA.
+        </p>
+        <div class="cta-row">
+          <a class="cta" href="#pipeline">Xem luồng</a>
+          <a class="cta ghost" href="#models">Trạng thái model</a>
+        </div>
+      </div>
+      <div class="hero-stage" aria-hidden="true">
+        <svg class="stack" viewBox="0 0 640 720" role="presentation">
+          <defs>
+            <linearGradient id="plate" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1c3038" />
+              <stop offset="55%" stop-color="#0f1a20" />
+              <stop offset="100%" stop-color="#16353f" />
+            </linearGradient>
+            <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#6ff0c0" stop-opacity="0.9" />
+              <stop offset="100%" stop-color="#6ff0c0" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <g class="plates">
+            <g class="plate" style="--i:0"><rect x="80" y="40" width="480" height="74" rx="10" /><text x="112" y="84">CONTEXT</text></g>
+            <g class="plate" style="--i:1"><rect x="80" y="132" width="480" height="74" rx="10" /><text x="112" y="176">THINKING</text></g>
+            <g class="plate" style="--i:2"><rect x="80" y="224" width="480" height="74" rx="10" /><text x="112" y="268">CRITIC</text></g>
+            <g class="plate" style="--i:3"><rect x="80" y="316" width="480" height="74" rx="10" /><text x="112" y="360">RED TEAM</text></g>
+            <g class="plate" style="--i:4"><rect x="80" y="408" width="480" height="74" rx="10" /><text x="112" y="452">SECURITY</text></g>
+            <g class="plate" style="--i:5"><rect x="80" y="500" width="480" height="74" rx="10" /><text x="112" y="544">CODE</text></g>
+            <g class="plate" style="--i:6"><rect x="80" y="592" width="480" height="74" rx="10" /><text x="112" y="636">QA</text></g>
+          </g>
+          <rect class="scan" x="80" y="40" width="480" height="18" fill="url(#glow)" />
+        </svg>
+      </div>
+    </header>
+
+    <main>
+      <section id="pipeline" class="section">
+        <p class="eyebrow">Luồng tuần tự</p>
+        <h2>Context → Thinking → Critic → Red Team → Security → Code → QA</h2>
+        <p class="support">
+          Mỗi tầng chỉ thấy tool của mình. Trao đổi bằng JSON có schema. Không mạng, không cài gói, không đọc khóa, không git push.
+        </p>
+        <ol class="flow" id="flow-list"></ol>
+      </section>
+
+      <section id="models" class="section models">
+        <p class="eyebrow">Model cục bộ</p>
+        <h2>Trạng thái nạp từ LM Studio</h2>
+        <p class="support">
+          Dữ liệu mẫu từ lần kiểm GGUF trên máy. Tầng Code đã fallback sang Qwen3 4B vì Cyber Tiel trên đĩa không phải bản đủ.
+        </p>
+        <p class="sample-tag">Sample data · không chứa đường dẫn máy</p>
+        <div class="model-board" id="model-board"></div>
+      </section>
+
+      <section class="section run">
+        <p class="eyebrow">Chạy trên máy</p>
+        <h2>Một lệnh cho mỗi phiên local</h2>
+        <p class="support">
+          Engine nằm tại <code>C:\Users\Admin\win-ai</code>. Kết luận phiên chỉ lấy từ <code>qa_report.json</code>.
+        </p>
+        <pre class="cmd"><code>C:\Users\Admin\win-ai\win-ai.cmd run --workdir "&lt;project&gt;" --task "&lt;đề bài&gt;"</code></pre>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>Win AI</span>
+      <span>Local models · code-enforced gates</span>
+    </footer>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
